@@ -1,0 +1,46 @@
+## Data reconciliation between data on WIP_DIR and database
+
+### Files on S3
+The following code (to run on 10-aws-syd) will write a list of files available on S3
+```python
+import boto3
+
+s3 = boto3.resource('s3')
+my_bucket = s3.Bucket('imos-data')
+
+s3_obj = []
+for object in my_bucket.objects.filter(Prefix='IMOS/Argo/dac'):
+    s3_obj.append(object.key)
+
+with open('/tmp/argo_reconciliation_s3.list', 'a') as f:
+    for l in s3_obj:
+        f.write('%s\n' % l)
+```
+
+### Files in the $WIP_DIR
+
+```bash
+find  $WIP_DIR/Argo/dac/ -type f > /tmp/argo_reconciliation_wip.list
+```
+
+### Files harvested in the DB
+This will list all the files available on the database
+```psql
+\o /tmp/argo_reconliation_db_profile_map.list
+\t on
+SELECT url from argo.argo_profile_map;
+```
+
+### Files indexed but not harvested 
+This will list all the files which were indexed but not harvested ! All the files from this output should be put in a manifest file
+```psql
+SELECT * FROM (                                                                                                                                                                                                                            
+WITH tab_indexed as (SELECT id, url FROM argo.indexed_file WHERE url LIKE '%/%profiles%.nc' AND NOT EXISTS ( SELECT file_id FROM argo.profile_metadata WHERE profile_metadata.file_id = indexed_file.id))                                  
+SELECT id, url, SUBSTRING(url, 'dac/.*/([0-9].*)/profiles') AS plat_num FROM tab_indexed                                                                                                                                                   
+GROUP BY id, url) tab                                                                                                                                                                                                                      
+WHERE plat_num IN (SELECT australian_floats.platform_number FROM argo.australian_floats) AND id IN (SELECT id FROM argo.indexed_file WHERE NOT deleted)       
+;
+```
+
+### How to generate a manifest file to force the re-harvest of files which exist in the ```$WIP_DIR/Argo/dac```
+```>f+++++++  ``` 
