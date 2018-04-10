@@ -42,7 +42,7 @@ grep -F -vf argo_reconliation_db_profile_map.list.sort argo_reconciliation_wip.l
 #%s#^Argo/dac/#>f+++++++++ #g
 #%s#^Argo/dac/#*deleting   #g
 
-cat toremove toadd > argo_rsync.reconciliation.rsync_manifest
+cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest
 ```
 ### Files indexed but not harvested 
 This will list all the files which were indexed but not harvested ! All the files from this output should be put in a manifest file
