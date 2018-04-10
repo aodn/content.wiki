@@ -31,6 +31,19 @@ This will list all the files available on the database
 SELECT url from argo.argo_profile_map;
 ```
 
+### To create a reconciliation manifest file 
+
+After following the two points above, and making sure the lines start with the same folder structure, it is possible to create a manifest file of files to be added and to be removed with the following commands:
+```bash
+grep -F -vf argo_reconciliation_wip.list.sort argo_reconliation_db_profile_map.list.sort  > toremove
+grep -F -vf argo_reconliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd
+
+#in vim
+#%s#^Argo/dac/#>f+++++++++ #g
+#%s#^Argo/dac/#*deleting   #g
+
+cat toremove toadd > argo_rsync.reconciliation.rsync_manifest
+```
 ### Files indexed but not harvested 
 This will list all the files which were indexed but not harvested ! All the files from this output should be put in a manifest file
 ```psql
