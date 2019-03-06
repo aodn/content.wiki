@@ -25,10 +25,10 @@ Guillaume:
 Marty:
 - Coastal moorings
 - Acidification moorings
-- Acoustic moorings?
+- Acoustic moorings
 - NRS
 - Deep water moorings
 - SOOP CPR
 
-
-- SAIMOS? -> http://thredds.aodn.org.au/thredds/catalog/IMOS/SAIMOS/catalog.html
+Nat:
+- SAIMOS
