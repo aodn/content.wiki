@@ -9,14 +9,13 @@ Laurent:
 - SOOP ASF
 - SOOP SST
 - Wireless Sensor Network
+- Animal acoustic tracking
 
 Bene:
 - Ocean glider
 - SOOP BA
 - SOOP CO2
-
-Xavier:
-- Animal tracking
+- Animal satellite tracking
 
 Guillaume:
 - HF Coastal Radar
