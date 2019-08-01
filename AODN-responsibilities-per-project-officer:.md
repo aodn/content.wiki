@@ -35,4 +35,4 @@ Nat:
 - SAIMOS
 
 Hugo:
-imos-toolbox
+- imos-toolbox
