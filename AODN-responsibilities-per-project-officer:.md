@@ -9,17 +9,19 @@ Laurent:
 - SOOP ASF
 - SOOP SST
 - Wireless Sensor Network
-- Animal acoustic tracking
+- HF Coastal Radar
+- OceanCurrent GSLA
 
 Bene:
 - Ocean glider
 - SOOP BA
 - SOOP CO2
-- Animal satellite tracking
+- NRMN
+- SRS SAR wind/wave
 
-Guillaume:
-- HF Coastal Radar
-- OceanCurrent GSLA
+Eva:
+- Animal satellite tracking
+- Animal acoustic tracking
 
 Marty:
 - Coastal moorings
@@ -31,3 +33,6 @@ Marty:
 
 Nat:
 - SAIMOS
+
+Hugo:
+imos-toolbox
