@@ -26,7 +26,7 @@ find  $WIP_DIR/Argo/dac/ -type f > /tmp/argo_reconciliation_wip.list
 ### Files harvested in the DB
 This will list all the files available on the database
 ```psql
-\o /tmp/argo_reconliation_db_profile_map.list
+\o /tmp/argo_reconciliation_db_profile_map.list
 \t on
 SELECT url from argo.argo_profile_map;
 ```
@@ -35,14 +35,25 @@ SELECT url from argo.argo_profile_map;
 
 After following the two points above, and making sure the lines start with the same folder structure, it is possible to create a manifest file of files to be added and to be removed with the following commands:
 ```bash
-grep -F -vf argo_reconciliation_wip.list.sort argo_reconliation_db_profile_map.list.sort  > toremove
-grep -F -vf argo_reconliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd
+sort argo_reconciliation_wip.list > argo_reconciliation_wip.list.sort;
+sort argo_reconciliation_db_profile_map.list > argo_reconciliation_db_profile_map.list.sort;
 
-#in vim
-#%s#^Argo/dac/#>f+++++++++ #g
-#%s#^Argo/dac/#*deleting   #g
+# make files similar
+sed -i -e 's!IMOS/Argo/dac/!!' argo_reconciliation_db_profile_map.list.sort
+sed -i -e 's!/mnt/wip/Argo/dac/!!' argo_reconciliation_wip.list.sort
 
+# find differences
+grep -F -vf argo_reconciliation_wip.list.sort argo_reconciliation_db_profile_map.list.sort  > toremove
+grep -F -vf argo_reconciliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd
+
+# create rsync type file to be read by pipeline v2
+sed -ie 's#^#>f+++++++++ #g' toadd
+sed -ie 's#^#*deleting    #g' toremove
+
+# create manifest file
 cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest
+
+# push file to incoming
 ```
 ### Files indexed but not harvested 
 This will list all the files which were indexed but not harvested ! All the files from this output should be put in a manifest file
