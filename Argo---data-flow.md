@@ -43,15 +43,23 @@ sed -i -e 's!IMOS/Argo/dac/!!' argo_reconciliation_db_profile_map.list.sort
 sed -i -e 's!/mnt/wip/Argo/dac/!!' argo_reconciliation_wip.list.sort
 
 # find differences
-grep -F -vf argo_reconciliation_wip.list.sort argo_reconciliation_db_profile_map.list.sort  > toremove
-grep -F -vf argo_reconciliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd
+grep -F -vf argo_reconciliation_wip.list.sort argo_reconciliation_db_profile_map.list.sort  > toremove;
+grep -F -vf argo_reconciliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd;
 
 # create rsync type file to be read by pipeline v2
-sed -ie 's#^#>f+++++++++ #g' toadd
-sed -ie 's#^#*deleting    #g' toremove
+sed -ie 's#^#>f+++++++++ #g' toadd;
+sed -ie 's#^#*deleting    #g' toremove;
+
+cat toadd | uniq > toadd;
+cat toadd | uniq > toadd;
 
 # create manifest file
-cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest
+# cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest;
+
+# or split them
+
+split -d -l1024 toadd argo_to_add --additional-suffix=.rsync_manifest;
+split -d -l1024 toremove argo_to_remove --additional-suffix=.rsync_manifest;
 
 # push file to incoming
 ```
