@@ -51,13 +51,15 @@ sed -ie 's#^#>f+++++++++ #g' toadd;
 sed -ie 's#^#*deleting    #g' toremove;
 
 cat toadd | uniq > toadd;
-cat toadd | uniq > toadd;
+cat toremove | uniq > toremove;
+
+# remove simplified profiles starting with S*.nc
+grep -v "/S.*\.nc$" toadd > toadd;
 
 # create manifest file
 # cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest;
 
 # or split them
-
 split -d -l1024 toadd argo_to_add --additional-suffix=.rsync_manifest;
 split -d -l1024 toremove argo_to_remove --additional-suffix=.rsync_manifest;
 
