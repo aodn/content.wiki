@@ -19,7 +19,7 @@ Bene:
 - NRMN
 - SRS SAR wind/wave
 
-Eva:
+Eva and Delphi:
 - Animal satellite tracking
 - Animal acoustic tracking
 
@@ -33,6 +33,14 @@ Marty:
 
 Nat:
 - SAIMOS
+
+Ana and Bene:
+- NTP Low Cost Wave
+- Deep Water Waves Qld
+- Wave Buoys
+
+Leo and Marty:
+- Water Sampling Database
 
 Hugo:
 - imos-toolbox
