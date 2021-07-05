@@ -1,7 +1,24 @@
 ## Data reconciliation between data on WIP_DIR and database
 
+
+
 ### Files on S3
-The following code (to run on 10-aws-syd) will write a list of files available on S3
+
+
+In order to run the python script below,
+
+1. 
+add the AWS IAM user API (set in https://console.aws.amazon.com/)
+```bash
+aws configure  ## requires awscli to be installed
+export AWS_PROFILE=production-projectofficer
+```
+2.
+copy the content of https://github.com/aodn/cloud-deploy/blob/master/sample-config/aws/config_projectofficer into ```~/.aws/config```
+
+3.
+
+The following code will write a list of files available on S3
 ```python
 import boto3
 
