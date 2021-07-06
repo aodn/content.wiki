@@ -52,14 +52,22 @@ SELECT url from argo.argo_profile_map;
 
 After following the two points above, and making sure the lines start with the same folder structure, it is possible to create a manifest file of files to be added and to be removed with the following commands:
 ```bash
-sort argo_reconciliation_wip.list > argo_reconciliation_wip.list.sort;
-sort argo_reconciliation_db_profile_map.list > argo_reconciliation_db_profile_map.list.sort;
+cd /tmp
+# clean DB file output 
+sed -i -e 's!\.nc|!.nc!g' argo_reconciliation_db_profile_map.list.sort
+sed -i -e 's!| !!g' argo_reconciliation_db_profile_map.list.sort
+sed -i -e 's!|^#.*#$!!g' argo_reconciliation_db_profile_map.list.sort
+grep --only-matching ".*\.nc$" argo_reconciliation_db_profile_map.list.sort > argo_reconciliation_db_profile_map.list.sort
+# probably better to still check manually
+
+sort -u -o argo_reconciliation_wip.list.sort argo_reconciliation_wip.list ;
+sort -u -o argo_reconciliation_db_profile_map.list.sort argo_reconciliation_db_profile_map.list ;
 
 # make files similar
 sed -i -e 's!IMOS/Argo/dac/!!' argo_reconciliation_db_profile_map.list.sort
 sed -i -e 's!/mnt/wip/Argo/dac/!!' argo_reconciliation_wip.list.sort
 
-# find differences
+# find differences # this part seems to break on 10-aws (better to do it on local machine)
 grep -F -vf argo_reconciliation_wip.list.sort argo_reconciliation_db_profile_map.list.sort  > toremove;
 grep -F -vf argo_reconciliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd;
 
@@ -67,11 +75,10 @@ grep -F -vf argo_reconciliation_db_profile_map.list.sort argo_reconciliation_wip
 sed -ie 's#^#>f+++++++++ #g' toadd;
 sed -ie 's#^#*deleting    #g' toremove;
 
-cat toadd | uniq > toadd;
-cat toremove | uniq > toremove;
 
 # remove simplified profiles starting with S*.nc
-grep -v "/S.*\.nc$" toadd > toadd;
+grep -v "/S.*\.nc$" toadd > toadd2;
+mv -f toadd2 toadd
 
 # create manifest file
 # cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest;
@@ -81,6 +88,8 @@ split -d -l1024 toadd argo_to_add --additional-suffix=.rsync_manifest;
 split -d -l1024 toremove argo_to_remove --additional-suffix=.rsync_manifest;
 
 # push file to incoming
+mv argo_to_add
+
 ```
 ### Files indexed but not harvested 
 This will list all the files which were indexed but not harvested ! All the files from this output should be put in a manifest file
