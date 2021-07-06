@@ -54,18 +54,19 @@ After following the two points above, and making sure the lines start with the s
 ```bash
 cd /tmp
 # clean DB file output 
-sed -i -e 's!\.nc|!.nc!g' argo_reconciliation_db_profile_map.list.sort
-sed -i -e 's!| !!g' argo_reconciliation_db_profile_map.list.sort
-sed -i -e 's!|^#.*#$!!g' argo_reconciliation_db_profile_map.list.sort
-grep --only-matching ".*\.nc$" argo_reconciliation_db_profile_map.list.sort > argo_reconciliation_db_profile_map.list.sort
+sed -i -e 's!\.nc|!.nc!g' argo_reconciliation_db_profile_map.list;
+sed -i -e 's!| !!g' argo_reconciliation_db_profile_map.list;
+sed -i -e 's!|^#.*#$!!g' argo_reconciliation_db_profile_map.list;
+grep --only-matching ".*\.nc$" argo_reconciliation_db_profile_map.list > argo_reconciliation_db_profile_map.list2;
+mv -f argo_reconciliation_db_profile_map.list2 argo_reconciliation_db_profile_map.list;
 # probably better to still check manually
 
 sort -u -o argo_reconciliation_wip.list.sort argo_reconciliation_wip.list ;
 sort -u -o argo_reconciliation_db_profile_map.list.sort argo_reconciliation_db_profile_map.list ;
 
 # make files similar
-sed -i -e 's!IMOS/Argo/dac/!!' argo_reconciliation_db_profile_map.list.sort
-sed -i -e 's!/mnt/wip/Argo/dac/!!' argo_reconciliation_wip.list.sort
+sed -i -e 's!IMOS/Argo/dac/!!' argo_reconciliation_db_profile_map.list.sort;
+sed -i -e 's!/mnt/wip/Argo/dac/!!' argo_reconciliation_wip.list.sort;
 
 # find differences # this part seems to break on 10-aws (better to do it on local machine)
 grep -F -vf argo_reconciliation_wip.list.sort argo_reconciliation_db_profile_map.list.sort  > toremove;
@@ -87,8 +88,14 @@ mv -f toadd2 toadd
 split -d -l1024 toadd argo_to_add --additional-suffix=.rsync_manifest;
 split -d -l1024 toremove argo_to_remove --additional-suffix=.rsync_manifest;
 
+# check the files
+cat argo_to_remove* | wc -l
+cat argo_to_add* | wc -l
+
 # push file to incoming
-mv argo_to_add
+chmod 664 argo_to_add* argo_to_remove*
+scp argo_to_add* 10-aws-syd:/mnt/ebs/incoming/Argo;
+scp argo_to_remove* 10-aws-syd:/mnt/ebs/incoming/Argo;
 
 ```
 ### Files indexed but not harvested 
