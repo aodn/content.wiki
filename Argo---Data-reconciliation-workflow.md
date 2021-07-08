@@ -81,14 +81,15 @@ sed -ie 's#^#*deleting    #g' toremove;
 grep -v "/S.*\.nc$" toadd > toadd2;
 mv -f toadd2 toadd
 
-# create manifest file
-# cat toremove toadd | uniq > argo_rsync.reconciliation.rsync_manifest;
+# only keep profiles to harvest. not required but can be useful
+# grep -E ".*profiles.*\.nc$" toadd > toadd2
+# mv -f toadd2 toadd
 
-# or split them
+# create manifest files
 split -d -l1024 toadd argo_to_add --additional-suffix=.rsync_manifest;
 split -d -l1024 toremove argo_to_remove --additional-suffix=.rsync_manifest;
 
-# check the files
+# check the manifest files
 cat argo_to_remove* | wc -l
 cat argo_to_add* | wc -l
 
