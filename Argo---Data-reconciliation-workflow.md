@@ -73,8 +73,8 @@ grep -F -vf argo_reconciliation_wip.list.sort argo_reconciliation_db_profile_map
 grep -F -vf argo_reconciliation_db_profile_map.list.sort argo_reconciliation_wip.list.sort >  toadd;
 
 # create rsync type file to be read by pipeline v2
-sed -ie 's#^#>f+++++++++ #g' toadd;
-sed -ie 's#^#*deleting    #g' toremove;
+sed -ie 's#^#>f+++++++++ #g' toadd;    ## WARNING strictly 1 space
+sed -ie 's#^#*deleting   #g' toremove; ## WARNING strictly 3 spaces after the deleting part
 
 
 # remove simplified profiles starting with S*.nc
