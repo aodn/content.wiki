@@ -54,7 +54,7 @@ After following the two points above, and making sure the lines start with the s
 ```bash
 cd /tmp
 # clean DB file output 
-sed -i -e 's!\.nc|!.nc!g' argo_reconciliation_db_profile_map.list;
+sed -i -e 's!\.nc.*|!.nc!g' argo_reconciliation_db_profile_map.list;
 sed -i -e 's!| !!g' argo_reconciliation_db_profile_map.list;
 sed -i -e 's!|^#.*#$!!g' argo_reconciliation_db_profile_map.list;
 grep --only-matching ".*\.nc$" argo_reconciliation_db_profile_map.list > argo_reconciliation_db_profile_map.list2;
