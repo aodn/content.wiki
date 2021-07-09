@@ -38,6 +38,8 @@ with open('/tmp/argo_reconciliation_s3.list', 'a') as f:
 
 ```bash
 find  $WIP_DIR/Argo/dac/ -type f > /tmp/argo_reconciliation_wip.list
+# or
+# fd -t f -e nc . $WIP_DIR/Argo/dac/ > /tmp/argo_reconciliation_wip.list
 ```
 
 ### Files harvested in the DB
