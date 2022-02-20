@@ -32,7 +32,7 @@ Marty:
 - SOOP CPR
 
 Nat:
-- SAIMOS
+- SAIMOS flow cytometry
 
 Ana and Bene:
 - NTP Low Cost Wave
