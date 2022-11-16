@@ -97,8 +97,8 @@ cat argo_to_add* | wc -l
 
 # push file to incoming
 chmod 664 argo_to_add* argo_to_remove*
-scp argo_to_add* 10-aws-syd:/mnt/ebs/incoming/Argo;
-scp argo_to_remove* 10-aws-syd:/mnt/ebs/incoming/Argo;
+scp argo_to_add* pipeline-prod-aws-syd:/mnt/ebs/incoming/Argo;
+scp argo_to_remove* pipeline-prod-aws-syd:/mnt/ebs/incoming/Argo;
 
 ```
 ### Files indexed but not harvested 
