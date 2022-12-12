@@ -19,7 +19,7 @@ Bene:
 - NRMN
 - SRS SAR wind/wave
 
-Eva and Delphi:
+Eva:
 - Animal satellite tracking
 - Animal acoustic tracking
 
@@ -42,5 +42,5 @@ Ana and Bene:
 Leo and Marty:
 - Water Sampling Database
 
-Hugo:
+Laurent:
 - imos-toolbox
