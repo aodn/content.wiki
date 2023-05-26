@@ -11,6 +11,7 @@ Laurent:
 - Wireless Sensor Network
 - HF Coastal Radar
 - OceanCurrent GSLA
+- imos-toolbox
 
 Bene:
 - Ocean glider
@@ -18,6 +19,9 @@ Bene:
 - SOOP CO2
 - NRMN
 - SRS SAR wind/wave
+- NTP Low Cost Wave
+- Deep Water Waves Qld
+- Wave Buoys
 
 Eva:
 - Animal satellite tracking
@@ -34,13 +38,6 @@ Marty:
 Nat:
 - SAIMOS flow cytometry
 
-Ana and Bene:
-- NTP Low Cost Wave
-- Deep Water Waves Qld
-- Wave Buoys
-
-Leo and Marty:
+Leo:
 - Water Sampling Database
-
-Laurent:
-- imos-toolbox
+- NTP Profiling moorings
